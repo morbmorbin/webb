@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новости — Action Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #3a0000;
+            color: white;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #ff784e;
+        }
+
+        .tab-btn:hover {
+            background: #ff5722;
+        }
+
+        .news-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .news-item {
+            background: #fff;
+            color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            width: 45%;
+            min-width: 250px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        .news-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .back-btn {
+            margin-left: 20px;
+            padding: 8px 15px;
+            background: #ff5722;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 20px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #ff784e;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="site-name">Action Tracker</div>
+        
+        <a class="back-btn" href="web.html">Back to main</a>
+        
+        <div class="profile">
+            <a href="#">Profile</a>
+        </div>
+    </header>
+
+
+    <main class="news-page">
+        <h1 style="text-align:center;">Новости</h1>
+        <div class="tabs">
+            <button class="tab-btn active" data-category="all">All news</button>
+            <button class="tab-btn" data-category="events">Site Events</button>
+            <button class="tab-btn" data-category="reviews">Reviews</button>
+        </div>
+
+        <div class="news-container"></div>
+    </main>
+
+    <footer>
+        <p>© 2025 Action Tracker.</p>
+    </footer>
+
+    <script>
+    let allNews = [];
+
+    async function loadNews() {
+        try {
+            const response = await fetch('http://localhost:3000/news');
+            const news = await response.json();
+
+            allNews = [...news, ...news, ...news].map((n, i) => ({
+                ...n,
+                category: i % 3 === 0 ? "events" : (i % 3 === 1 ? "reviews" : "all") 
+            }));
+
+            renderNews("all");
+        } catch (err) {
+            console.error("Ошибка при загрузке новостей:", err);
+        }
+    }
+
+    function renderNews(category) {
+        const container = document.querySelector(".news-container");
+        container.innerHTML = "";
+
+        const filtered = category === "all"
+            ? allNews
+            : allNews.filter(n => n.category === category);
+
+        if (filtered.length === 0) {
+            container.innerHTML = "<p>Нет новостей в этой категории.</p>";
+            return;
+        }
+
+        filtered.forEach(item => {
+            const article = document.createElement("article");
+            article.classList.add("news-item");
+            article.innerHTML = `
+                <h3>${item.title}</h3>
+                <p>${item.content}</p>
+                <img src="${item.image_url}" alt="${item.title}" style="width:100%;border-radius:8px;margin-top:10px;">
+            `;
+            container.appendChild(article);
+        });
+    }
+
+    document.addEventListener("click", e => {
+        if (e.target.classList.contains("tab-btn")) {
+            document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+            e.target.classList.add("active");
+            renderNews(e.target.dataset.category);
+        }
+    });
+
+    loadNews();
+    </script>
+</body>
+</html>

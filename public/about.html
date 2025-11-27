@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>About us - Action Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Специально для about.html */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 25px;
+            background: #ff5722;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #ff784e;
+        }
+
+        .tab-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Шапка -->
+        <header class="navbar">
+            <div class="site-name">Action Tracker</div>
+            <div class="profile">
+                <a href="web.html">Главная</a>
+            </div>
+        </header>
+
+        <!-- Контент страницы -->
+        <main class="content">
+            <h1 style="text-align:center; margin: 40px 0;">About us</h1>
+
+            <!-- Таблицы переключения текста -->
+            <div class="tabs">
+                <div class="tab-btn" onclick="showTab('about')">About us</div>
+                <div class="tab-btn" onclick="showTab('faq')">FAQ</div>
+                <div class="tab-btn" onclick="showTab('contacts')">Contacts</div>
+            </div>
+
+            <div class="tab-content" id="tab-text">
+                <p>Welcome to Action Tracker! This is a project where you can follow the collection of action figures, learn about the latest releases, and discover new brands and universes.</p>
+            </div>
+        </main>
+
+        <!-- Футер -->
+        <footer>
+            <p>© 2025 Action Tracker.</p>
+            <a href="web.html" class="btn-footer">Home</a>
+        </footer>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            const content = document.getElementById('tab-text');
+            if(tab === 'about') {
+                content.innerHTML = "<p>Welcome to Action Tracker! This is a project where you can follow the collection of action figures, learn about the latest releases, and discover new brands and universes.</p>";
+            } else if(tab === 'faq') {
+                content.innerHTML = "<p>FAQ: Here you will find answers to frequently asked questions about the project and the website.</p>";
+            } else if(tab === 'contacts') {
+                content.innerHTML = "<p>Contacts: You can contact us via email: info@actiontracker.com or through social media.</p>";
+            }
+        }
+    </script>
+</body>
+</html>

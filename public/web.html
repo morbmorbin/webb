@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+     <meta name="robots" content="index, follow">
+    <title>Трекер экшен-фигурок</title>
+    <meta name="description" content="Отслеживайте коллекцию экшен-фигурок и узнавайте о новинках. Удобный онлайн-трекер для коллекционеров.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="site-name">Action Tracker</div>
+
+        <div class="profile">
+            <a href="#">Profile</a>
+        </div>
+    </header>
+
+    <main class="hero">
+        <h1>World of action figures!</h1>
+        <p>Follow the collection, add wishlist items, and stay up-to-date with the world of figures.</p>
+        <a href="catalog.html" class="btn-main">Go to catalogue</a>
+    </main>
+
+    <section class="news-preview">
+        <h2>Latest news</h2>
+        <div class="news-container">
+ 
+        </div>
+        <div class="all-news">
+            <a href="news.html">All news →</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Action Tracker.</p>
+        <a href="about.html" class="btn-footer">About us</a>
+    </footer>
+
+    <script defer>
+    async function loadNews() {
+        try {
+            const response = await fetch('http://localhost:3000/news');
+            const news = await response.json();
+
+            const container = document.querySelector('.news-container');
+            container.innerHTML = '';
+
+            news.forEach(item => {
+                const article = document.createElement('article');
+                article.classList.add('news-item');
+
+                article.innerHTML = `
+                    <h3>${item.title}</h3>
+                    <p>${item.content}</p>
+                    <img src="${item.image_url}" alt="${item.title}" loading="lazy" style="width:100%;border-radius:8px;margin-top:10px;">
+                    <a href="#">Read more</a>
+                `;
+
+                container.appendChild(article);
+            });
+        } catch (err) {
+            console.error('Ошибка при загрузке новостей:', err);
+        }
+    }
+
+    loadNews();
+    </script>
+</body>
+</html>
